@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine 🐻❤️</title>
+<style>
+    body {
+        margin: 0;
+        min-height: 100vh;
+        width: 100vw;
+        background: linear-gradient(to top, #ffdde1, #ee9ca7);
+        font-family: 'Segoe UI', sans-serif;
+        overflow-x: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        text-align: center;
+        padding: 2vh 2vw;
+        box-sizing: border-box;
+        position: relative;
+    }
+
+    h1 {
+        font-size: 6vw;
+        color: #5a0f2e;
+        text-transform: uppercase;
+        margin: 0 0 3vh 0;
+    }
+
+    .bear {
+        font-size: 18vw;
+        animation: jump 1s infinite alternate;
+        margin-bottom: 3vh;
+    }
+
+    @keyframes jump {
+        0% { transform: translateY(0); }
+        100% { transform: translateY(-5vh); }
+    }
+
+    .button-container {
+        display: flex;
+        gap: 4vw;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-bottom: 3vh;
+    }
+
+    .yes, .no {
+        padding: 2vw 5vw;
+        font-size: 4vw;
+        border: none;
+        border-radius: 6vw;
+        cursor: pointer;
+        transition: transform 0.2s ease, font-size 0.2s ease, padding 0.2s ease;
+        flex: 1 1 auto;
+        max-width: 35vw;
+    }
+
+    .yes { background: #ff4d6d; color: white; }
+    .no { background: #6c757d; color: white; }
+
+    .popup-text {
+        position: absolute;
+        font-weight: bold;
+        color: #7a0026;
+        animation: pop 0.4s ease;
+        font-size: 4vw;
+    }
+
+    @keyframes pop {
+        from { transform: scale(0); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
+
+    .heart {
+        position: absolute;
+        font-size: 4vw;
+        pointer-events: none;
+        animation: floatUp 3s linear forwards;
+    }
+
+    @keyframes floatUp {
+        from { transform: translateY(0) scale(1); opacity: 1; }
+        to { transform: translateY(-50vh) scale(1.5); opacity: 0; }
+    }
+
+    .author {
+        position: fixed;
+        bottom: 2vh;
+        right: 2vw;
+        font-size: 3vw;
+        color: #5a0f2e;
+        font-weight: bold;
+        opacity: 0.7;
+    }
+
+    @media (max-width: 400px) {
+        h1 { font-size: 8vw; }
+        .bear { font-size: 22vw; }
+        .yes, .no { font-size: 5vw; padding: 3vw 6vw; border-radius: 8vw; max-width: 45vw; }
+        .popup-text { font-size: 5vw; }
+        .author { font-size: 4vw; }
+    }
+</style>
+</head>
+<body>
+
+<h1>RINAH, CAN YOU PLEASE BE MY VALENTINE ? 🐻❤️</h1>
+<div class="bear">🐻💖</div>
+
+<div class="button-container">
+    <button class="yes" id="yesBtn">YES 💖</button>
+    <button class="no" id="noBtn">NO 😢</button>
+</div>
+
+<div class="author">Makgasane Tshepo</div>
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+
+// YES button click
+yesBtn.addEventListener("click", () => {
+    document.querySelectorAll(".popup-text").forEach(el => el.remove());
+    document.body.innerHTML = "<h1 style='text-align:center;margin-top:20vh;'>I LOVE YOU TO THE MOON AND BACK ❤️</h1>" +
+        "<div class='author'>Makgasane Tshepo</div>";
+
+    // Generate floating hearts
+    for (let i = 0; i < 50; i++) {
+        createHeart();
+    }
+});
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.top = window.innerHeight + "px";
+    heart.style.fontSize = Math.random() * 6 + 3 + "vw";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 3000);
+}
+
+// NO button click
+noBtn.addEventListener("click", () => {
+    // Shrink only the NO button
+    let style = window.getComputedStyle(noBtn);
+    let fontSize = parseFloat(style.fontSize);
+    noBtn.style.fontSize = (fontSize * 0.85) + "px";  // shrink by 15%
+    noBtn.style.padding = (parseFloat(style.paddingTop) * 0.85) + "px " + (parseFloat(style.paddingLeft) * 0.85) + "px";
+
+    // Create ARE YOU SURE popup
+    const text = document.createElement("div");
+    text.className = "popup-text";
+    text.innerText = "ARE YOU SURE?";
+    text.style.left = Math.random() * (window.innerWidth - 150) + "px";
+    text.style.top = Math.random() * (window.innerHeight - 50) + "px";
+    document.body.appendChild(text);
+});
+</script>
+
+</body>
+</html>
